@@ -3,6 +3,7 @@ export interface Service {
   name: string;
   subtitle: string;
   duration: number; // dakika
+  price: number; // TL
 }
 
 export interface BookingFormState {

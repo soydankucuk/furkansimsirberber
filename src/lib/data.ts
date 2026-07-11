@@ -6,18 +6,35 @@ export const SERVICES: Service[] = [
     name: "Sadece Saç Kesimi",
     subtitle: "Yüz şekline özel hassas kesim ve şekillendirme.",
     duration: 30,
+    price: 700,
   },
   {
     id: "beard",
     name: "Sadece Sakal Kesimi",
     subtitle: "Uzman sakal şekillendirme, sıcak havlu ve sakal yağı.",
     duration: 20,
+    price: 400,
   },
   {
     id: "combo",
     name: "Saç ve Sakal Kesimi",
     subtitle: "Tam paket bakım; saç ve sakal bir arada, premium deneyim.",
     duration: 50,
+    price: 1000,
+  },
+  {
+    id: "skincare",
+    name: "Cilt Bakımı",
+    subtitle: "Arındırıcı yüz bakımı, buhar ve nemlendirme ile tazelenmiş cilt.",
+    duration: 30,
+    price: 1000,
+  },
+  {
+    id: "kids",
+    name: "Çocuk Kesimi",
+    subtitle: "12 yaş altı çocuklar için nazik ve keyifli saç kesimi.",
+    duration: 25,
+    price: 500,
   },
 ];
 
@@ -52,7 +69,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-const SHOP_OPEN = 11;
+const SHOP_OPEN = 10;
 const SHOP_CLOSE = 21;
 
 export function generateTimeSlots(): string[] {
@@ -69,4 +86,8 @@ export function generateTimeSlots(): string[] {
 
 export function getTodayString(): string {
   return new Date().toISOString().split("T")[0];
+}
+
+export function formatPrice(price: number): string {
+  return `${price.toLocaleString("tr-TR")} ₺`;
 }

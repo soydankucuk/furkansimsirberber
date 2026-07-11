@@ -42,9 +42,12 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3">
               {[
-                { icon: MapPin, text: "Bağdat Cad. No:128, Kadıköy, İstanbul" },
-                { icon: Phone, text: "+90 (212) 555 01 47" },
-                { icon: Clock, text: "Pzt–Cmt: 11:00 – 21:00" },
+                {
+                  icon: MapPin,
+                  text: "Reşadiye Mahallesi, Yunus Emre Caddesi, 5. Sokak No:2, Furkan Şimşir Berber",
+                },
+                { icon: Phone, text: "0 552 663 85 65" },
+                { icon: Clock, text: "Pzt–Cmt: 10:00 – 21:00" },
               ].map(({ icon: Icon, text }, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <Icon className="w-4 h-4 text-[#c9a84c] mt-0.5 flex-shrink-0" strokeWidth={1.5} />

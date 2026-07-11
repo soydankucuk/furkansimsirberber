@@ -6,6 +6,8 @@ import {
   X,
   Scissors,
   Wind,
+  Sparkles,
+  Baby,
   Check,
   CheckCircle,
   Loader2,
@@ -15,7 +17,7 @@ import {
   Phone,
   AlertCircle,
 } from "lucide-react";
-import { SERVICES, generateTimeSlots, getTodayString } from "@/lib/data";
+import { SERVICES, generateTimeSlots, getTodayString, formatPrice } from "@/lib/data";
 import { BookingFormState } from "@/lib/types";
 import { insertAppointment, fetchBookedTimesForDate } from "@/lib/supabase";
 import { notifyNewAppointment } from "@/lib/notifications";
@@ -30,9 +32,11 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string; strokeW
   haircut: Scissors,
   beard: Wind,
   combo: Scissors,
+  skincare: Sparkles,
+  kids: Baby,
 };
 
-// Generated once — shop hours 11:00–21:00 at 30-min intervals
+// Generated once — shop hours 10:00–21:00 at 30-min intervals
 const TIME_SLOTS = generateTimeSlots();
 
 const INITIAL: BookingFormState = {
@@ -362,14 +366,15 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                       >
                         {[
                           { label: "Hizmet", value: selectedService?.name ?? "—" },
+                          { label: "Ücret", value: selectedService ? formatPrice(selectedService.price) : "—" },
                           { label: "Tarih", value: formatDateTR(form.selectedDate) },
                           { label: "Saat", value: form.selectedTime ?? "—" },
                           { label: "Telefon", value: form.clientPhone },
-                        ].map((row, i) => (
+                        ].map((row, i, arr) => (
                           <div
                             key={row.label}
                             className={`flex items-center justify-between px-4 py-3 text-sm ${
-                              i < 3 ? "border-b border-[#161616]" : ""
+                              i < arr.length - 1 ? "border-b border-[#161616]" : ""
                             }`}
                           >
                             <span className="text-[#505050]">{row.label}</span>
@@ -446,8 +451,15 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                                     </p>
                                   </div>
 
-                                  {/* Duration + checkmark */}
-                                  <div className="flex flex-col items-end gap-2 flex-shrink-0">
+                                  {/* Price + duration + checkmark */}
+                                  <div className="flex flex-col items-end gap-1.5 flex-shrink-0">
+                                    <span
+                                      className={`text-sm font-bold tabular-nums ${
+                                        isSelected ? "text-white" : "text-[#c8c8c8]"
+                                      }`}
+                                    >
+                                      {formatPrice(service.price)}
+                                    </span>
                                     <span className={`text-xs ${isSelected ? "text-[#c9a84c]" : "text-[#4a4a4a]"}`}>
                                       ~{service.duration} dk
                                     </span>
@@ -686,6 +698,11 @@ export default function BookingModal({ isOpen, onClose }: BookingModalProps) {
                             {
                               label: "Süre",
                               value: selectedService ? `~${selectedService.duration} dakika` : null,
+                              ready: !!form.selectedServiceId,
+                            },
+                            {
+                              label: "Ücret",
+                              value: selectedService ? formatPrice(selectedService.price) : null,
                               ready: !!form.selectedServiceId,
                             },
                           ].map((row, i, arr) => (

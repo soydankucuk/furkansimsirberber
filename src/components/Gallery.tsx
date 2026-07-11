@@ -1,31 +1,50 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 const galleryImages = [
   {
     id: 1,
-    url: "https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=800&q=80",
-    label: "Klasik Taper",
+    url: "/images/gallery-trophy.jpg",
+    label: "Şampiyon Berber",
     span: "col-span-1 row-span-2",
   },
   {
     id: 2,
-    url: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80",
-    label: "Hassas Fade",
-    span: "col-span-1 row-span-1",
+    url: "/images/gallery-shop-interior.jpg",
+    label: "Atölyemiz",
+    span: "col-span-2 row-span-1",
   },
   {
     id: 3,
-    url: "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80",
-    label: "Sakal Şekillendirme",
+    url: "/images/gallery-backstage.jpg",
+    label: "Sahne Arkası",
     span: "col-span-1 row-span-1",
   },
   {
     id: 4,
-    url: "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80",
-    label: "Sıcak Havlu Tıraş",
+    url: "/images/gallery-competition-1.jpg",
+    label: "Yarışma Sahnesi",
+    span: "col-span-1 row-span-1",
+  },
+  {
+    id: 5,
+    url: "/images/gallery-award.jpg",
+    label: "Ödül Töreni",
     span: "col-span-2 row-span-1",
+  },
+  {
+    id: 6,
+    url: "/images/gallery-competition-2.jpg",
+    label: "Ekip Ruhu",
+    span: "col-span-1 row-span-1",
+  },
+  {
+    id: 7,
+    url: "/images/gallery-equipment.jpg",
+    label: "Profesyonel Ekipman",
+    span: "col-span-1 row-span-1",
   },
 ];
 
@@ -55,7 +74,7 @@ export default function Gallery() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 auto-rows-[220px]">
+        <div className="grid grid-cols-2 lg:grid-cols-3 grid-flow-row-dense gap-3 auto-rows-[220px]">
           {galleryImages.map((img, index) => (
             <motion.div
               key={img.id}
@@ -65,9 +84,12 @@ export default function Gallery() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className={`relative overflow-hidden rounded-sm group ${img.span}`}
             >
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                style={{ backgroundImage: `url('${img.url}')` }}
+              <Image
+                src={img.url}
+                alt={img.label}
+                fill
+                sizes="(max-width: 1024px) 50vw, 33vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">

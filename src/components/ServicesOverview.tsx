@@ -1,13 +1,15 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
-import { Scissors, Wind, ArrowRight } from "lucide-react";
-import { SERVICES } from "@/lib/data";
+import { Scissors, Wind, Sparkles, Baby, ArrowRight } from "lucide-react";
+import { SERVICES, formatPrice } from "@/lib/data";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string; strokeWidth?: number }>> = {
   haircut: Scissors,
   beard: Wind,
   combo: Scissors,
+  skincare: Sparkles,
+  kids: Baby,
 };
 
 const containerVariants: Variants = {
@@ -73,9 +75,14 @@ export default function ServicesOverview({ onBookClick }: ServicesOverviewProps)
                   <Icon className="w-5 h-5 text-[#c9a84c]" strokeWidth={1.5} />
                 </div>
 
-                <h3 className="text-white font-semibold text-lg mb-2 group-hover:text-[#e2c174] transition-colors duration-200">
-                  {service.name}
-                </h3>
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <h3 className="text-white font-semibold text-lg group-hover:text-[#e2c174] transition-colors duration-200">
+                    {service.name}
+                  </h3>
+                  <span className="flex-shrink-0 text-sm font-bold text-[#c9a84c] tabular-nums">
+                    {formatPrice(service.price)}
+                  </span>
+                </div>
                 <p className="text-[#606060] text-sm leading-relaxed mb-4">
                   {service.subtitle}
                 </p>
