@@ -14,7 +14,7 @@ const galleryImages = [
     id: 2,
     url: "/images/gallery-shop-interior.jpg",
     label: "Atölyemiz",
-    span: "col-span-2 row-span-1",
+    span: "col-span-1 row-span-2",
   },
   {
     id: 3,
@@ -89,7 +89,7 @@ export default function Gallery() {
                 alt={img.label}
                 fill
                 sizes="(max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               <div className="absolute bottom-4 left-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
